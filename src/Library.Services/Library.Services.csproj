@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="JustScheduler" Version="0.5.1" />
+        <PackageReference Include="Scriban" Version="5.12.1" />
+        <PackageReference Include="System.Linq.Async" Version="6.0.1" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\Library.Models\Library.Models.csproj" />
+      <ProjectReference Include="..\Library.Storage\Library.Storage.csproj" />
+    </ItemGroup>
+
+</Project>
