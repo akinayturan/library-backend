@@ -182,14 +182,36 @@ public class mail_template_user
     public virtual user user { get; set; }
 }
 
-public class book
+public class lib
 {
     [Key] 
     public int id { get; set; }
 
     public bool enabled { get; set; }
 
+    public DateOnly delivery_date_start { get; set; }
+
+    public DateOnly delivery_date_end { get; set; }
+
+    public Book? book { get; set; }
+
+    public CustomBroker? custom_broker { get; set; }
+
+    public DateTimeOffset created_at { get; set; }
+
+    public DateTimeOffset? updated_at { get; set; }
+}
+
+public class book
+{
+    [Key] 
+    public int id { get; set; }
+
     public multi_string name { get; set; }
+
+    public string? book_writer { get; set; }
+
+    public string? year { get; set; }
 
     public string? barcode { get; set; }
 
@@ -197,9 +219,26 @@ public class book
 
     public string? isbn { get; set; }
 
+    public string? issn { get; set; }
+
+    public string? website { get; set; }
+
     public DateTimeOffset created_at { get; set; }
 
     public DateTimeOffset? updated_at { get; set; }
+}
+
+public class custom_broker
+{
+    public string? company_name { get; set; }
+
+    public string name { get; set; }
+
+    public string? phone { get; set; }
+
+    public string? email { get; set; }
+
+    public string? address { get; set; }
 }
 
 public class AppDbContext : DbContext
@@ -221,8 +260,10 @@ public class AppDbContext : DbContext
     public virtual DbSet<mail_template_attachment> mail_template_attachments { get; set; }
 
     public virtual DbSet<mail_template_user> mail_template_users { get; set; }
-
+  
     public virtual DbSet<book> books { get; set; }
+
+    public virtual DbSet<lib> libs { get; set; }
 
     public virtual IQueryable<language> GetDependentLanguages(int ida)
         => FromExpression(() => GetDependentLanguages(ida));

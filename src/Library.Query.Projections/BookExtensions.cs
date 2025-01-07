@@ -5,16 +5,26 @@ using Library.Storage;
 namespace Library.Query.Projections;
 
 public static class BookExtensions
-{
+{    
     [Projectable]
     public static Book ToBook(this book a) => new Book
     {
-        id = a.id,
         name = a.name.ToMultiString(),
+        year = a.year,
+        book_writer = a.book_writer,
+        isbn = a.issn,
+        issn = a.isbn,
         barcode = a.barcode,
         ean = a.ean,
-        isbn = a.isbn,
-        created_at = a.created_at,
-        updated_at = a.updated_at,
+        
+    };
+    
+    public static book ToBook(this Book a) => new book
+    {
+        name = a.name.ToMultiString(),
+        isbn = a.issn,
+        issn = a.isbn,
+        barcode = a.barcode,
+        ean = a.ean,
     };
 }

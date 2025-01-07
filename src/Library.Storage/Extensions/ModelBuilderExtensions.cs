@@ -1,11 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace Library.Storage.Extensions;
 
@@ -17,21 +12,21 @@ public static class ModelBuilderExtensions
         var builder = model.OwnsOne(expression);
 
         builder.WithOwner();
-        
+
         if (generated is not null)
         {
             builder.Property(a => a.en)
                 .HasComputedColumnSql(generated("en"));
-                
+
             builder.Property(a => a.tr)
                 .HasComputedColumnSql(generated("tr"));
         }
-        
+
         if (max)
         {
             builder.Property(a => a.tr)
                 .HasMaxLength(int.MaxValue);
-            
+
             builder.Property(a => a.en)
                 .HasMaxLength(int.MaxValue);
         }
@@ -41,7 +36,7 @@ public static class ModelBuilderExtensions
             var tr = builder
                 .HasIndex(a => a.tr)
                 .IsUnique(uniq);
-            
+
             var en = builder
                 .HasIndex(a => a.en)
                 .IsUnique(uniq);
@@ -50,36 +45,36 @@ public static class ModelBuilderExtensions
             {
                 tr.HasMethod("GIN")
                     .IsTsVectorExpressionIndex("turkish");
-                
+
                 en.HasMethod("GIN")
                     .IsTsVectorExpressionIndex("english");
             }
         }
-        
+
         return model;
     }
-    
+
     public static OwnedNavigationBuilder<T, X> HasMultiString<T, X>(this OwnedNavigationBuilder<T, X> model,
-        Expression<Func<X, multi_string>> expression, bool max = false, bool index = false, bool uniq = false, bool fullText = false, Func<string, string> generated = null) where T : class where X : class 
+        Expression<Func<X, multi_string>> expression, bool max = false, bool index = false, bool uniq = false, bool fullText = false, Func<string, string> generated = null) where T : class where X : class
     {
         var builder = model.OwnsOne(expression);
 
         builder.WithOwner();
-        
+
         if (generated is not null)
         {
             builder.Property(a => a.en)
                 .HasComputedColumnSql(generated("en"));
-                
+
             builder.Property(a => a.tr)
                 .HasComputedColumnSql(generated("tr"));
         }
-        
+
         if (max)
         {
             builder.Property(a => a.tr)
                 .HasMaxLength(int.MaxValue);
-            
+
             builder.Property(a => a.en)
                 .HasMaxLength(int.MaxValue);
         }
@@ -89,7 +84,7 @@ public static class ModelBuilderExtensions
             var tr = builder
                 .HasIndex(a => a.tr)
                 .IsUnique(uniq);
-            
+
             var en = builder
                 .HasIndex(a => a.en)
                 .IsUnique(uniq);
@@ -98,12 +93,32 @@ public static class ModelBuilderExtensions
             {
                 tr.HasMethod("GIN")
                     .IsTsVectorExpressionIndex("turkish");
-                
+
                 en.HasMethod("GIN")
                     .IsTsVectorExpressionIndex("english");
             }
         }
-        
+
+        return model;
+    }
+
+    public static EntityTypeBuilder<T> HasCustomBroker<T>(this EntityTypeBuilder<T> model,
+        Expression<Func<T, custom_broker>> expression) where T : class
+    {
+        var builder = model.OwnsOne(expression);
+
+        builder.WithOwner();
+
+        return model;
+    }
+
+    public static EntityTypeBuilder<T> HasBook<T>(this EntityTypeBuilder<T> model,
+        Expression<Func<T, book>> expression) where T : class
+    {
+        var builder = model.OwnsOne(expression);
+
+        builder.WithOwner();
+
         return model;
     }
 }

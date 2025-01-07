@@ -24,7 +24,7 @@ public class BookController : ControllerBase
     {
         return this.Paginate(
             db.books
-                .Where(a => enabled == null || a.enabled == enabled)
+                .Where(a => enabled == null )
                 .Where(a => query == null || a.name.Like($"%{query}%"))
             , a => a.Select(a => a.ToBook())
         );
@@ -71,13 +71,17 @@ public class BookController : ControllerBase
 
             book.updated_at = DateTimeOffset.UtcNow;
         }
-
-        book.enabled = Book.enabled ?? false;
+        
+        book.name = Book.name.ToMultiString();
+        
+        book.book_writer = Book.book_writer;
+        book.year = Book.year;
         book.barcode = Book.barcode;
         book.ean = Book.ean;
         book.isbn = Book.isbn;
-        book.name = Book.name.ToMultiString();
-
+        book.issn = Book.issn;
+        book.website = Book.website;
+        
         await db.SaveChangesAsync();
 
         return await get(book.id);
