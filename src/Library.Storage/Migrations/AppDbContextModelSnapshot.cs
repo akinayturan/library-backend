@@ -22,6 +22,40 @@ namespace Library.Storage.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("Library.Storage.book", b =>
+                {
+                    b.Property<int>("id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("id"));
+
+                    b.Property<string>("barcode")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<DateTimeOffset>("created_at")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("ean")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<bool>("enabled")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("isbn")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<DateTimeOffset?>("updated_at")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("id");
+
+                    b.ToTable("books");
+                });
+
             modelBuilder.Entity("Library.Storage.language", b =>
                 {
                     b.Property<int>("id")
@@ -294,6 +328,34 @@ namespace Library.Storage.Migrations
                     b.HasKey("id");
 
                     b.ToTable("files");
+                });
+
+            modelBuilder.Entity("Library.Storage.book", b =>
+                {
+                    b.OwnsOne("Library.Storage.multi_string", "name", b1 =>
+                        {
+                            b1.Property<int>("bookid")
+                                .HasColumnType("integer");
+
+                            b1.Property<string>("en")
+                                .IsRequired()
+                                .HasMaxLength(256)
+                                .HasColumnType("character varying(256)");
+
+                            b1.Property<string>("tr")
+                                .HasMaxLength(256)
+                                .HasColumnType("character varying(256)");
+
+                            b1.HasKey("bookid");
+
+                            b1.ToTable("books");
+
+                            b1.WithOwner()
+                                .HasForeignKey("bookid");
+                        });
+
+                    b.Navigation("name")
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Library.Storage.language", b =>
