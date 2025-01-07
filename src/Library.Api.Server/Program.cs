@@ -114,6 +114,7 @@ using (var scope = app.Services.CreateScope())
 var provider = new FileExtensionContentTypeProvider();
 
 app
+    .UsePathBase("/api")
     .UseForwardedHeaders(new ForwardedHeadersOptions
     {
         ForwardedHeaders = ForwardedHeaders.All
