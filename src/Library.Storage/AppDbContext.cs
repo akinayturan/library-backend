@@ -10,17 +10,17 @@ namespace Library.Storage;
 public class multi_string
 {
     public string en { get; set; }
-    
+
     public string? tr { get; set; }
 }
 
 public class user
 {
-    [Key]
+    [Key] 
     public int id { get; set; }
 
     public string first_name { get; set; }
-    
+
     public string last_name { get; set; }
 
     public string email { get; set; }
@@ -28,7 +28,7 @@ public class user
     public string? password { get; set; }
 
     public DateTimeOffset? password_set_at { get; set; }
-    
+
     public UserType type { get; set; }
 
     public DateTimeOffset created_at { get; set; }
@@ -57,10 +57,11 @@ public class token
 
 public class language
 {
-    [Key] public int id { get; set; }
-    
+    [Key] 
+    public int id { get; set; }
+
     public bool enabled { get; set; }
-    
+
     public int priority { get; set; }
 
     public string name { get; set; }
@@ -90,7 +91,8 @@ public class language
 
 public class language_key
 {
-    [Key] public string key { get; set; }
+    [Key] 
+    public string key { get; set; }
 
     public string? description { get; set; }
 
@@ -118,14 +120,15 @@ public class language_value
 
 public class vfile
 {
-    [Key] public int id { get; set; }
+    [Key] 
+    public int id { get; set; }
 
     public string name { get; set; }
 
     public long size { get; set; }
 
     public string content_type { get; set; }
-    
+
     public DateTimeOffset created_at { get; set; }
 
     public DateTimeOffset? updated_at { get; set; }
@@ -133,15 +136,15 @@ public class vfile
 
 public class mail_template
 {
-    [Key]
+    [Key] 
     public int id { get; set; }
 
     public bool enabled { get; set; }
-    
+
     public MailTemplateType type { get; set; }
-    
+
     public int[]? payment_days { get; set; }
-    
+
     public string name { get; set; }
 
     public multi_string subject { get; set; }
@@ -153,7 +156,7 @@ public class mail_template
     public DateTimeOffset? updated_at { get; set; }
 
     public virtual List<mail_template_attachment> attachments { get; set; }
-    
+
     public virtual List<mail_template_user> send_copy_users { get; set; }
 }
 
@@ -179,32 +182,53 @@ public class mail_template_user
     public virtual user user { get; set; }
 }
 
+public class book
+{
+    [Key] 
+    public int id { get; set; }
+
+    public bool enabled { get; set; }
+
+    public multi_string name { get; set; }
+
+    public string? barcode { get; set; }
+
+    public string? ean { get; set; }
+
+    public string? isbn { get; set; }
+
+    public DateTimeOffset created_at { get; set; }
+
+    public DateTimeOffset? updated_at { get; set; }
+}
+
 public class AppDbContext : DbContext
 {
     public virtual DbSet<token> tokens { get; set; }
 
     public virtual DbSet<user> users { get; set; }
-    
+
     public virtual DbSet<vfile> files { get; set; }
-    
+
     public virtual DbSet<language> languages { get; set; }
 
     public virtual DbSet<language_key> language_keys { get; set; }
 
     public virtual DbSet<language_value> language_values { get; set; }
-    
+
     public virtual DbSet<mail_template> mail_templates { get; set; }
-    
+
     public virtual DbSet<mail_template_attachment> mail_template_attachments { get; set; }
-    
+
     public virtual DbSet<mail_template_user> mail_template_users { get; set; }
-    
+
+    public virtual DbSet<book> books { get; set; }
+
     public virtual IQueryable<language> GetDependentLanguages(int ida)
         => FromExpression(() => GetDependentLanguages(ida));
-    
+
     public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
     {
-        
     }
 
     protected override void ConfigureConventions(
@@ -272,7 +296,7 @@ public class AppDbContext : DbContext
         modelBuilder.Entity<language_value>(language_value =>
         {
             language_value
-                .HasKey(a => new {a.key, a.language_id});
+                .HasKey(a => new { a.key, a.language_id });
 
             language_value
                 .HasOne(a => a.language)
@@ -295,10 +319,10 @@ public class AppDbContext : DbContext
             mail_template.HasMultiString(a => a.subject);
             mail_template.HasMultiString(a => a.body_html, max: true);
         });
-        
+
         modelBuilder.Entity<mail_template_attachment>(mail_template_attachment =>
         {
-            mail_template_attachment.HasKey(a => new {a.file_id, a.mail_template_id});
+            mail_template_attachment.HasKey(a => new { a.file_id, a.mail_template_id });
 
             mail_template_attachment.HasOne(a => a.file)
                 .WithMany()
@@ -309,10 +333,10 @@ public class AppDbContext : DbContext
                 .HasForeignKey(a => a.mail_template_id)
                 .OnDelete(DeleteBehavior.Cascade);
         });
-        
+
         modelBuilder.Entity<mail_template_user>(mail_template_user =>
         {
-            mail_template_user.HasKey(a => new {a.user_id, a.mail_template_id});
+            mail_template_user.HasKey(a => new { a.user_id, a.mail_template_id });
 
             mail_template_user.HasOne(a => a.user)
                 .WithMany()
@@ -322,6 +346,11 @@ public class AppDbContext : DbContext
                 .WithMany(a => a.send_copy_users)
                 .HasForeignKey(a => a.mail_template_id)
                 .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<book>(book =>
+        {
+            book.HasMultiString(a => a.name);
         });
     }
 }
