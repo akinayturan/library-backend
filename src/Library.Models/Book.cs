@@ -4,9 +4,9 @@ public record Book
 {
     public int? id { get; init; }
 
-    public MultiString name { get; init; }
+    public string name { get; init; }
 
-    public string? book_writer { get; init; }
+    public string? author { get; init; }
     
     public string? year { get; init; }
     
@@ -23,4 +23,6 @@ public record Book
     public DateTimeOffset? created_at { get; init; }
 
     public DateTimeOffset? updated_at { get; init; }
+    
+    public int? active_borrow_count { get; init; }
 }

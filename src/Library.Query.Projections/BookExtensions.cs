@@ -9,22 +9,15 @@ public static class BookExtensions
     [Projectable]
     public static Book ToBook(this book a) => new Book
     {
-        name = a.name.ToMultiString(),
+        id = a.id,
+        name = a.name,
         year = a.year,
-        book_writer = a.book_writer,
-        isbn = a.issn,
-        issn = a.isbn,
+        isbn = a.isbn,
+        issn = a.issn,
         barcode = a.barcode,
         ean = a.ean,
-        
-    };
-    
-    public static book ToBook(this Book a) => new book
-    {
-        name = a.name.ToMultiString(),
-        isbn = a.issn,
-        issn = a.isbn,
-        barcode = a.barcode,
-        ean = a.ean,
+        author = a.author,
+        website = a.website,
+        active_borrow_count = a.borrows.Count(b => b.end == null)
     };
 }

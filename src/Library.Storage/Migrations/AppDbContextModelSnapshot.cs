@@ -30,6 +30,10 @@ namespace Library.Storage.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("id"));
 
+                    b.Property<string>("author")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
                     b.Property<string>("barcode")
                         .HasMaxLength(256)
                         .HasColumnType("character varying(256)");
@@ -41,19 +45,68 @@ namespace Library.Storage.Migrations
                         .HasMaxLength(256)
                         .HasColumnType("character varying(256)");
 
-                    b.Property<bool>("enabled")
-                        .HasColumnType("boolean");
-
                     b.Property<string>("isbn")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<string>("issn")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<string>("name")
+                        .IsRequired()
                         .HasMaxLength(256)
                         .HasColumnType("character varying(256)");
 
                     b.Property<DateTimeOffset?>("updated_at")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<string>("website")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<string>("year")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
                     b.HasKey("id");
 
                     b.ToTable("books");
+                });
+
+            modelBuilder.Entity("Library.Storage.borrow", b =>
+                {
+                    b.Property<int>("id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("id"));
+
+                    b.Property<int>("book_id")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTimeOffset>("created_at")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateOnly?>("end")
+                        .HasColumnType("date");
+
+                    b.Property<int>("member_id")
+                        .HasColumnType("integer");
+
+                    b.Property<DateOnly>("start")
+                        .HasColumnType("date");
+
+                    b.Property<DateTimeOffset?>("updated_at")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("id");
+
+                    b.HasIndex("book_id");
+
+                    b.HasIndex("member_id");
+
+                    b.ToTable("borrows");
                 });
 
             modelBuilder.Entity("Library.Storage.language", b =>
@@ -225,6 +278,42 @@ namespace Library.Storage.Migrations
                     b.ToTable("mail_template_users");
                 });
 
+            modelBuilder.Entity("Library.Storage.member", b =>
+                {
+                    b.Property<int>("id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("id"));
+
+                    b.Property<string>("address")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<DateTimeOffset>("created_at")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("email")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<string>("name")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<string>("phone")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<DateTimeOffset?>("updated_at")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("id");
+
+                    b.ToTable("members");
+                });
+
             modelBuilder.Entity("Library.Storage.token", b =>
                 {
                     b.Property<Guid>("id")
@@ -330,32 +419,23 @@ namespace Library.Storage.Migrations
                     b.ToTable("files");
                 });
 
-            modelBuilder.Entity("Library.Storage.book", b =>
+            modelBuilder.Entity("Library.Storage.borrow", b =>
                 {
-                    b.OwnsOne("Library.Storage.multi_string", "name", b1 =>
-                        {
-                            b1.Property<int>("bookid")
-                                .HasColumnType("integer");
-
-                            b1.Property<string>("en")
-                                .IsRequired()
-                                .HasMaxLength(256)
-                                .HasColumnType("character varying(256)");
-
-                            b1.Property<string>("tr")
-                                .HasMaxLength(256)
-                                .HasColumnType("character varying(256)");
-
-                            b1.HasKey("bookid");
-
-                            b1.ToTable("books");
-
-                            b1.WithOwner()
-                                .HasForeignKey("bookid");
-                        });
-
-                    b.Navigation("name")
+                    b.HasOne("Library.Storage.book", "book")
+                        .WithMany("borrows")
+                        .HasForeignKey("book_id")
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("Library.Storage.member", "member")
+                        .WithMany("borrows")
+                        .HasForeignKey("member_id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("book");
+
+                    b.Navigation("member");
                 });
 
             modelBuilder.Entity("Library.Storage.language", b =>
@@ -502,6 +582,11 @@ namespace Library.Storage.Migrations
                     b.Navigation("user");
                 });
 
+            modelBuilder.Entity("Library.Storage.book", b =>
+                {
+                    b.Navigation("borrows");
+                });
+
             modelBuilder.Entity("Library.Storage.language", b =>
                 {
                     b.Navigation("values");
@@ -512,6 +597,11 @@ namespace Library.Storage.Migrations
                     b.Navigation("attachments");
 
                     b.Navigation("send_copy_users");
+                });
+
+            modelBuilder.Entity("Library.Storage.member", b =>
+                {
+                    b.Navigation("borrows");
                 });
 #pragma warning restore 612, 618
         }

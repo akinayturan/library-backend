@@ -182,20 +182,22 @@ public class mail_template_user
     public virtual user user { get; set; }
 }
 
-public class lib
+public class borrow
 {
     [Key] 
     public int id { get; set; }
 
-    public bool enabled { get; set; }
+    public DateOnly start { get; set; }
 
-    public DateOnly delivery_date_start { get; set; }
+    public DateOnly? end { get; set; }
 
-    public DateOnly delivery_date_end { get; set; }
+    public int book_id { get; set; }
+    
+    public virtual book book { get; set; }
+    
+    public int member_id { get; set; }
 
-    public Book? book { get; set; }
-
-    public CustomBroker? custom_broker { get; set; }
+    public virtual member member { get; set; }
 
     public DateTimeOffset created_at { get; set; }
 
@@ -207,9 +209,9 @@ public class book
     [Key] 
     public int id { get; set; }
 
-    public multi_string name { get; set; }
+    public string name { get; set; }
 
-    public string? book_writer { get; set; }
+    public string? author { get; set; }
 
     public string? year { get; set; }
 
@@ -226,12 +228,15 @@ public class book
     public DateTimeOffset created_at { get; set; }
 
     public DateTimeOffset? updated_at { get; set; }
+    
+    public virtual List<borrow> borrows { get; set; }
 }
 
-public class custom_broker
+public class member
 {
-    public string? company_name { get; set; }
-
+    [Key]
+    public int id { get; set; }
+    
     public string name { get; set; }
 
     public string? phone { get; set; }
@@ -239,6 +244,12 @@ public class custom_broker
     public string? email { get; set; }
 
     public string? address { get; set; }
+    
+    public DateTimeOffset created_at { get; set; }
+
+    public DateTimeOffset? updated_at { get; set; }
+    
+    public virtual List<borrow> borrows { get; set; }
 }
 
 public class AppDbContext : DbContext
@@ -263,7 +274,9 @@ public class AppDbContext : DbContext
   
     public virtual DbSet<book> books { get; set; }
 
-    public virtual DbSet<lib> libs { get; set; }
+    public virtual DbSet<member> members { get; set; }
+    
+    public virtual DbSet<borrow> borrows { get; set; }
 
     public virtual IQueryable<language> GetDependentLanguages(int ida)
         => FromExpression(() => GetDependentLanguages(ida));
@@ -391,7 +404,24 @@ public class AppDbContext : DbContext
 
         modelBuilder.Entity<book>(book =>
         {
-            book.HasMultiString(a => a.name);
+        });
+
+        modelBuilder.Entity<member>(member =>
+        {
+            
+        });
+        
+        modelBuilder.Entity<borrow>(borrow =>
+        {
+            borrow
+                .HasOne(a => a.book)
+                .WithMany(a => a.borrows)
+                .HasForeignKey(a => a.book_id);
+            
+            borrow
+                .HasOne(a => a.member)
+                .WithMany(a => a.borrows)
+                .HasForeignKey(a => a.member_id);
         });
     }
 }

@@ -7,4 +7,6 @@ public record File
     public string? name { get; init; }
     
     public long? size { get; init; }
+
+    public string access_url => $"/uploads/{id}/{name}";
 }

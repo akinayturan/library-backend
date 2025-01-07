@@ -25,7 +25,11 @@ public class BookController : ControllerBase
         return this.Paginate(
             db.books
                 .Where(a => enabled == null )
-                .Where(a => query == null || a.name.Like($"%{query}%"))
+                .Where(a => query == null 
+                    || EF.Functions.Like(a.name, $"%{query}%")
+                    || EF.Functions.Like(a.author, $"%{query}%")
+                    || EF.Functions.Like(a.isbn, $"%{query}%")
+                )
             , a => a.Select(a => a.ToBook())
         );
     }
@@ -71,10 +75,10 @@ public class BookController : ControllerBase
 
             book.updated_at = DateTimeOffset.UtcNow;
         }
+
+        book.name = Book.name;
         
-        book.name = Book.name.ToMultiString();
-        
-        book.book_writer = Book.book_writer;
+        book.author = Book.author;
         book.year = Book.year;
         book.barcode = Book.barcode;
         book.ean = Book.ean;

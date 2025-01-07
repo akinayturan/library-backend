@@ -101,24 +101,4 @@ public static class ModelBuilderExtensions
 
         return model;
     }
-
-    public static EntityTypeBuilder<T> HasCustomBroker<T>(this EntityTypeBuilder<T> model,
-        Expression<Func<T, custom_broker>> expression) where T : class
-    {
-        var builder = model.OwnsOne(expression);
-
-        builder.WithOwner();
-
-        return model;
-    }
-
-    public static EntityTypeBuilder<T> HasBook<T>(this EntityTypeBuilder<T> model,
-        Expression<Func<T, book>> expression) where T : class
-    {
-        var builder = model.OwnsOne(expression);
-
-        builder.WithOwner();
-
-        return model;
-    }
 }
