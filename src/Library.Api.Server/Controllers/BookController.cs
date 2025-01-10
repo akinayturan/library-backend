@@ -79,12 +79,25 @@ public class BookController : ControllerBase
         book.name = Book.name;
         
         book.author = Book.author;
+        book.location = Book.location; //Bulunduğu Dolap
+        book.fixture = Book.fixture; //Demirbaş Numarası
+        book.page_count = Book.page_count; //Sayfa Sayısı
         book.year = Book.year;
-        book.barcode = Book.barcode;
         book.ean = Book.ean;
         book.isbn = Book.isbn;
         book.issn = Book.issn;
         book.website = Book.website;
+        
+        book.barcode_id = Book.barcode.id.Value; // Barkod seçmeli
+        book.category_id = Book.category.id.Value; //Türü
+        book.publisher_id = Book.publisher.id.Value; //Yayın Evi
+        book.book_language_id = Book.book_language.id.Value; //Dil
+
+        book.photocopy = Book.photocopy;    //Fotokopiye Verilemez
+        book.loan = Book.loan;              //Ödünç Verilemez
+        book.vip = Book.vip;                //VIP
+            
+        //Adeti
         
         await db.SaveChangesAsync();
 

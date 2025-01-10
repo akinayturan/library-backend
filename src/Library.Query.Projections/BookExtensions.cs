@@ -14,10 +14,15 @@ public static class BookExtensions
         year = a.year,
         isbn = a.isbn,
         issn = a.issn,
-        barcode = a.barcode,
         ean = a.ean,
         author = a.author,
         website = a.website,
+        
+        barcode = a.barcode.ToBarcode(),
+        category = a.category.ToCategory(),
+        publisher = a.publisher.ToPublisher(),
+        book_language = a.book_language.ToBookLanguage(),
+        
         active_borrow_count = a.borrows.Count(b => b.end == null)
     };
 }

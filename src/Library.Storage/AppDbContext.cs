@@ -212,10 +212,14 @@ public class book
     public string name { get; set; }
 
     public string? author { get; set; }
+    
+    public string? location { get; set; }
+    
+    public string? fixture { get; set; }
+    
+    public string? page_count { get; set; }
 
     public string? year { get; set; }
-
-    public string? barcode { get; set; }
 
     public string? ean { get; set; }
 
@@ -224,12 +228,100 @@ public class book
     public string? issn { get; set; }
 
     public string? website { get; set; }
+    
+    public bool? photocopy { get; set; }
+    
+    public bool? loan { get; set; }
+    
+    public bool? vip { get; set; }
+    
+    public int barcode_id { get; set; }
+    
+    public virtual barcode barcode { get; set; }
+    
+    public int category_id { get; set; }
+    
+    public virtual category category { get; set; }
+    
+    public int publisher_id { get; set; }
+    
+    public virtual publisher publisher { get; set; }
+    
+    public int book_language_id { get; set; }
+    
+    public virtual book_language book_language { get; set; }
+    
 
     public DateTimeOffset created_at { get; set; }
 
     public DateTimeOffset? updated_at { get; set; }
     
     public virtual List<borrow> borrows { get; set; }
+}
+
+public class category
+{
+    [Key]
+    public int id { get; set; }
+    
+    public int priority { get; set; }
+    
+    public multi_string name { get; set; }
+    
+    
+    public DateTimeOffset created_at { get; set; }
+    
+
+    public DateTimeOffset? updated_at { get; set; }
+}
+
+public class publisher
+{
+    [Key]
+    public int id { get; set; }
+    
+    public int priority { get; set; }
+    
+    public string name { get; set; }
+    
+    
+    public DateTimeOffset created_at { get; set; }
+    
+
+    public DateTimeOffset? updated_at { get; set; }
+}
+
+
+public class book_language
+{
+    [Key]
+    public int id { get; set; }
+    
+    public int priority { get; set; }
+    
+    public multi_string name { get; set; }
+    
+    
+    public DateTimeOffset created_at { get; set; }
+    
+
+    public DateTimeOffset? updated_at { get; set; }
+}
+
+public class barcode
+{
+    [Key]
+    public int id { get; set; }
+    
+    public int priority { get; set; }
+    
+    public multi_string name { get; set; }
+    
+    
+    public DateTimeOffset created_at { get; set; }
+    
+
+    public DateTimeOffset? updated_at { get; set; }
 }
 
 public class member
@@ -277,7 +369,14 @@ public class AppDbContext : DbContext
     public virtual DbSet<member> members { get; set; }
     
     public virtual DbSet<borrow> borrows { get; set; }
+    public virtual DbSet<barcode> barcodes { get; set; }
+    
+    public virtual DbSet<category> categories { get; set; }
+    
+    public virtual DbSet<publisher> publishers { get; set; }
 
+    public virtual DbSet<book_language> book_languages { get; set; }
+    
     public virtual IQueryable<language> GetDependentLanguages(int ida)
         => FromExpression(() => GetDependentLanguages(ida));
 
@@ -404,7 +503,27 @@ public class AppDbContext : DbContext
 
         modelBuilder.Entity<book>(book =>
         {
+            book
+                .HasOne(a => a.barcode)
+                .WithMany()
+                .HasForeignKey(a => a.barcode_id);
+            
+            book
+                .HasOne(a => a.category)
+                .WithMany()
+                .HasForeignKey(a => a.category_id);
+            
+            book
+                .HasOne(a => a.publisher)
+                .WithMany()
+                .HasForeignKey(a => a.publisher_id);
+            
+            book
+                .HasOne(a => a.book_language)
+                .WithMany()
+                .HasForeignKey(a => a.book_language_id);
         });
+        
 
         modelBuilder.Entity<member>(member =>
         {
@@ -423,5 +542,21 @@ public class AppDbContext : DbContext
                 .WithMany(a => a.borrows)
                 .HasForeignKey(a => a.member_id);
         });
+        
+        modelBuilder.Entity<barcode>(item =>
+        {
+            item.HasMultiString(a => a.name);
+        });
+        
+        modelBuilder.Entity<category>(item =>
+        {
+            item.HasMultiString(a => a.name);
+        });
+        
+        modelBuilder.Entity<book_language>(item =>
+        {
+            item.HasMultiString(a => a.name);
+        });
+        
     }
 }
