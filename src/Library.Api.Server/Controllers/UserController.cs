@@ -15,9 +15,9 @@ public class UserController : ControllerBase
 {
     private readonly AppDbContext db;
     private readonly IPasswordProvider passwordProvider;
-    
+
     private int UserId => int.Parse(User.FindFirst("user_id").Value);
-    private int? CompanyId => User.FindFirst("company_id")?.Value is {} strCompanyId ? int.Parse(strCompanyId) : null;
+    private int? CompanyId => User.FindFirst("company_id")?.Value is { } strCompanyId ? int.Parse(strCompanyId) : null;
 
     public UserController(AppDbContext db, IPasswordProvider passwordProvider)
     {
@@ -29,8 +29,8 @@ public class UserController : ControllerBase
     public async Task<Pagination<User>> all(string? query = null)
     {
         return await this.Paginate(db.users
-            .Where(a => query == null || EF.Functions.ILike(a.first_name + " " + a.last_name, $"%{query}%")
-                    || EF.Functions.ILike(a.email, $"%{query}%"))
+                .Where(a => query == null || EF.Functions.ILike(a.first_name + " " + a.last_name, $"%{query}%")
+                                          || EF.Functions.ILike(a.email, $"%{query}%"))
             , a => a.Select(a => a.ToUser()));
     }
 
@@ -39,7 +39,7 @@ public class UserController : ControllerBase
     public async Task<User> single_user(int? id)
     {
         id ??= UserId;
-        
+
         return await db.users
             .Where(a => a.id == id)
             .Select(a => a.ToUser())
@@ -74,7 +74,7 @@ public class UserController : ControllerBase
         {
             var canSeeOtherUsers = this.User.IsInRole("Admin") || this.User.IsInRole("Manager") || this.User.IsInRole("Accountant");
             var type = (UserType)int.Parse(this.User.FindFirst("type")!.Value);
-            
+
             user = await db.users
                 .SingleAsync(a => a.id == id);
             user.updated_at = DateTimeOffset.UtcNow;

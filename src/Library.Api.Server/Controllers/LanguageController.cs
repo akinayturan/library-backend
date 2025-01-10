@@ -1,11 +1,11 @@
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using Library.Api.Server.Utils;
 using Library.Models;
 using Library.Query.Projections;
 using Library.Storage;
 using Library.Storage.Services;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace Library.Api.Server.Controllers;
 
@@ -17,7 +17,7 @@ public class LanguageController : ControllerBase
 {
     private readonly AppDbContext db;
     private readonly LanguageService languageService;
-    
+
     private bool IsAdmin => User.IsInRole("Admin");
 
     public LanguageController(AppDbContext db, LanguageService languageService)
@@ -79,9 +79,9 @@ public class LanguageController : ControllerBase
     public async Task<Pagination<Language>> all(string query = null)
     {
         return await this.Paginate(db.languages
-            .Where(a => IsAdmin || a.enabled)
-            .Where(a => query == null || EF.Functions.ILike(a.name, $"%{query}%"))
-            ,a => a.Select(a => a.ToLanguageWoParent()));
+                .Where(a => IsAdmin || a.enabled)
+                .Where(a => query == null || EF.Functions.ILike(a.name, $"%{query}%"))
+            , a => a.Select(a => a.ToLanguageWoParent()));
     }
 
     [HttpGet("{id}")]
@@ -94,7 +94,7 @@ public class LanguageController : ControllerBase
 
         var values = await db.language_values
             .Where(a => a.language_id == lang.id)
-            .Select(a => new {a.language_key.key, a.value})
+            .Select(a => new { a.language_key.key, a.value })
             .ToAsyncEnumerable()
             .ToDictionaryAsync(a => a.key, a => a.value);
 
@@ -142,7 +142,7 @@ public class LanguageController : ControllerBase
         language.icon_id = Language.icon?.id;
         language.enabled = Language.enabled ?? false;
         language.priority = Language.priority ?? 0;
-        
+
         if (Language.parent?.id != null)
         {
             language.parent_id = Language.parent.id.Value;

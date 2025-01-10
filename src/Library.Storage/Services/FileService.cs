@@ -1,14 +1,12 @@
 using Microsoft.EntityFrameworkCore;
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.Formats;
-using SixLabors.ImageSharp.Formats.Jpeg;
+using File = Library.Models.File;
 
 namespace Library.Storage.Services;
 
 public class FileService
 {
     private readonly AppDbContext db;
-    
+
     public FileService(AppDbContext db)
     {
         this.db = db;
@@ -20,28 +18,28 @@ public class FileService
     {
         return await db.files.AsNoTracking().Where(a => a.id == fileId).SingleAsync();
     }
-    
+
 #pragma warning disable CA1822 // Mark members as static
     public Task<Stream> OpenRead(vfile file)
 #pragma warning restore CA1822 // Mark members as static
     {
-        return Task.FromResult<Stream>(File.OpenRead(Path.Combine("../uploads/", file.id.ToString(), file.name)));
+        return Task.FromResult<Stream>(System.IO.File.OpenRead(Path.Combine("../uploads/", file.id.ToString(), file.name)));
     }
 
 #pragma warning disable CA1822 // Mark members as static
     public Stream OpenReadSync(vfile file)
 #pragma warning restore CA1822 // Mark members as static
     {
-        return File.OpenRead(Path.Combine("../uploads/", file.id.ToString(), file.name));
+        return System.IO.File.OpenRead(Path.Combine("../uploads/", file.id.ToString(), file.name));
     }
-    
+
 #pragma warning disable CA1822 // Mark members as static
-    public Stream OpenReadSync(Models.File file)
+    public Stream OpenReadSync(File file)
 #pragma warning restore CA1822 // Mark members as static
     {
-        return File.OpenRead(Path.Combine("../uploads/", file.id.ToString(), file.name));
+        return System.IO.File.OpenRead(Path.Combine("../uploads/", file.id.ToString(), file.name));
     }
-    
+
     public async Task<vfile> UploadByUrl(Uri url)
     {
         using var client = new HttpClient();
@@ -76,7 +74,7 @@ public class FileService
 
         Directory.CreateDirectory("../uploads/" + file.id);
 
-        await using var _file = File.Create(Path.Combine("../uploads/", file.id.ToString(), file.name));
+        await using var _file = System.IO.File.Create(Path.Combine("../uploads/", file.id.ToString(), file.name));
 
         await data.CopyToAsync(_file, ct);
 

@@ -1,4 +1,3 @@
-
 using EntityFrameworkCore.Projectables;
 using Library.Models;
 using Library.Storage;
@@ -6,7 +5,7 @@ using Library.Storage;
 namespace Library.Query.Projections;
 
 public static class MemberExtensions
-{    
+{
     [Projectable]
     public static Member ToMember(this member a) => new Member
     {

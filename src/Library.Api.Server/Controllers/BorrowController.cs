@@ -1,10 +1,10 @@
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using Library.Api.Server.Utils;
 using Library.Models;
 using Library.Query.Projections;
 using Library.Storage;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace Library.Api.Server.Controllers;
 
@@ -27,12 +27,12 @@ public class BorrowController : ControllerBase
                 .Where(a => member_id == null || a.member_id == member_id)
                 .Where(a => book_id == null || a.book_id == book_id)
                 .Where(a => query == null
-                    || EF.Functions.Like(a.member.name, $"%{query}%")
-                    || EF.Functions.Like(a.member.email, $"%{query}%")
-                    || EF.Functions.Like(a.member.phone, $"%{query}%")
-                    || EF.Functions.Like(a.book.name, $"%{query}%")
-                    || EF.Functions.Like(a.book.author, $"%{query}%")
-                    || EF.Functions.Like(a.book.isbn, $"%{query}%")
+                            || EF.Functions.Like(a.member.name, $"%{query}%")
+                            || EF.Functions.Like(a.member.email, $"%{query}%")
+                            || EF.Functions.Like(a.member.phone, $"%{query}%")
+                            || EF.Functions.Like(a.book.name, $"%{query}%")
+                            || EF.Functions.Like(a.book.author, $"%{query}%")
+                            || EF.Functions.Like(a.book.isbn, $"%{query}%")
                 )
             , a => a.Select(a => a.ToBorrow())
         );
@@ -79,13 +79,13 @@ public class BorrowController : ControllerBase
 
             borrow.updated_at = DateTimeOffset.UtcNow;
         }
-        
+
         borrow.start = Borrow.start;
         borrow.end = Borrow.end;
         borrow.book_id = Borrow.book?.id
-           ?? throw new ArgumentNullException(nameof(Borrow.book.id));
+                         ?? throw new ArgumentNullException(nameof(Borrow.book.id));
         borrow.member_id = Borrow.member?.id
-           ?? throw new ArgumentNullException(nameof(Borrow.member.id));
+                           ?? throw new ArgumentNullException(nameof(Borrow.member.id));
 
         await db.SaveChangesAsync();
 

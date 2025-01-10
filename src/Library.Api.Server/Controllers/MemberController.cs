@@ -1,11 +1,10 @@
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using Library.Api.Server.Utils;
 using Library.Models;
 using Library.Query.Projections;
 using Library.Storage;
-using Library.Storage.Extensions;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace Library.Api.Server.Controllers;
 
@@ -24,11 +23,11 @@ public class MemberController : ControllerBase
     {
         return this.Paginate(
             db.members
-                .Where(a => enabled == null )
+                .Where(a => enabled == null)
                 .Where(a => query == null
-                    || EF.Functions.Like(a.name, $"%{query}%")
-                    || EF.Functions.Like(a.email, $"%{query}%")
-                    || EF.Functions.Like(a.phone, $"%{query}%")
+                            || EF.Functions.Like(a.name, $"%{query}%")
+                            || EF.Functions.Like(a.email, $"%{query}%")
+                            || EF.Functions.Like(a.phone, $"%{query}%")
                 )
             , a => a.Select(a => a.ToMember())
         );
@@ -80,7 +79,7 @@ public class MemberController : ControllerBase
         member.email = Member.email;
         member.phone = Member.phone;
         member.address = Member.address;
-        
+
         await db.SaveChangesAsync();
 
         return await get(member.id);

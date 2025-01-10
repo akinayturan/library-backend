@@ -5,7 +5,7 @@ using Library.Storage;
 namespace Library.Query.Projections;
 
 public static class BookExtensions
-{    
+{
     [Projectable]
     public static Book ToBook(this book a) => new Book
     {
@@ -17,12 +17,12 @@ public static class BookExtensions
         ean = a.ean,
         author = a.author,
         website = a.website,
-        
+
         barcode = a.barcode.ToBarcode(),
         category = a.category.ToCategory(),
         publisher = a.publisher.ToPublisher(),
         book_language = a.book_language.ToBookLanguage(),
-        
+
         active_borrow_count = a.borrows.Count(b => b.end == null)
     };
 }

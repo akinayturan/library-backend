@@ -1,12 +1,7 @@
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
-using System.Threading;
-using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace Library.Api.Server.Utils;
 
@@ -74,16 +69,18 @@ public static class ControllerBaseExtensions
                 {
                     q = q.OrderBy(map);
                 }
-            } else {
+            }
+            else
+            {
                 q = q.OrderBy(order, desc);
             }
         }
-        
+
         if (itemPerPage == -1)
         {
             var data = await q
                 .ToListAsync(token);
-            
+
             return new Pagination<T>()
             {
                 currentPage = 1,
@@ -94,11 +91,11 @@ public static class ControllerBaseExtensions
         }
 
         var count = await queryable.CountAsync(token);
-        
+
         return new Pagination<T>()
         {
             currentPage = currentPage,
-            pageCount = (int) Math.Ceiling(count / (decimal) itemPerPage),
+            pageCount = (int)Math.Ceiling(count / (decimal)itemPerPage),
             itemCount = count,
             data = await q
                 .Skip((currentPage - 1) * itemPerPage)
@@ -106,7 +103,7 @@ public static class ControllerBaseExtensions
                 .ToListAsync(token)
         };
     }
-    
+
     public static async Task<Pagination<T>> Paginate<T>(this ControllerBase controller, IQueryable<T> queryable,
         bool? orderSupported = true)
     {
@@ -128,7 +125,7 @@ public static class ControllerBaseExtensions
             {
                 desc = bool.Parse(strDesc.ToString());
             }
-            
+
             queryable = queryable.OrderBy(order, desc);
         }
 
@@ -149,7 +146,7 @@ public static class ControllerBaseExtensions
         return new Pagination<T>()
         {
             currentPage = currentPage,
-            pageCount = (int) Math.Ceiling(count / (decimal) itemPerPage),
+            pageCount = (int)Math.Ceiling(count / (decimal)itemPerPage),
             itemCount = count,
             data = await queryable
                 .Skip((currentPage - 1) * itemPerPage)
@@ -162,20 +159,22 @@ public static class ControllerBaseExtensions
         bool desc)
     {
         string methodName = desc ? "OrderByDescending" : "OrderBy";
-        
+
         string[] props = property.Split('.');
         Type type = typeof(TEntity);
         ParameterExpression arg = Expression.Parameter(type, "x");
         Expression expr = arg;
-        foreach(string prop in props) {
+        foreach (string prop in props)
+        {
             // use reflection (not ComponentModel) to mirror LINQ
             PropertyInfo pi = type.GetProperty(prop);
             if (pi is null)
                 throw new Exception("Order by by this column is not supported");
-            
+
             expr = Expression.Property(expr, pi);
             type = pi.PropertyType;
         }
+
         Type delegateType = typeof(Func<,>).MakeGenericType(typeof(TEntity), type);
         LambdaExpression lambda = Expression.Lambda(delegateType, expr, arg);
 
@@ -185,7 +184,7 @@ public static class ControllerBaseExtensions
                           && method.GetGenericArguments().Length == 2
                           && method.GetParameters().Length == 2)
             .MakeGenericMethod(typeof(TEntity), type)
-            .Invoke(null, new object[] {source, lambda});
+            .Invoke(null, new object[] { source, lambda });
         return (IOrderedQueryable<TEntity>)result;
     }
 }

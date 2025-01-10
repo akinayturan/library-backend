@@ -1,5 +1,3 @@
-
-using System.ComponentModel;
 using System.Net;
 using System.Net.Mail;
 using System.Text.Json.Serialization;
@@ -32,7 +30,7 @@ builder.Services
 
 builder.Services.AddSwaggerGen(c =>
 {
-    c.SwaggerDoc("v1", new OpenApiInfo {Title = "Housing", Version = "v1"});
+    c.SwaggerDoc("v1", new OpenApiInfo { Title = "Housing", Version = "v1" });
     c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
     {
         Name = "Authorization",
@@ -71,10 +69,7 @@ var smtp_credientals = new NetworkCredential(builder.Configuration["smtp:user"],
 
 var timeZone = TimeZoneInfo.FindSystemTimeZoneById("America/Toronto");
 builder.Services
-    .AddOutputCache(options =>
-    {
-        options.DefaultExpirationTimeSpan = TimeSpan.FromDays(2);
-    })
+    .AddOutputCache(options => { options.DefaultExpirationTimeSpan = TimeSpan.FromDays(2); })
     .AddJustScheduler(scheduler =>
     {
         if (builder.Environment.IsDevelopment())
@@ -95,10 +90,7 @@ builder.Services
     .AddStorage(builder.Configuration["database"])
     .AddCors()
     .AddControllersWithViews()
-    .AddJsonOptions(options =>
-    {
-        options.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
-    });
+    .AddJsonOptions(options => { options.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull; });
 
 builder.Services
     .AddHealthChecks()

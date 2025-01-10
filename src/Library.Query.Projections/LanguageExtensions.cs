@@ -1,4 +1,3 @@
-
 using EntityFrameworkCore.Projectables;
 using Library.Models;
 using Library.Storage;
@@ -22,7 +21,7 @@ public static class LanguageExtensions
         created_at = a.created_at,
         updated_at = a.updated_at
     };
-    
+
     [Projectable(NullConditionalRewriteSupport = NullConditionalRewriteSupport.Rewrite)]
     public static Language ToLanguageWoParent(this language a) => new Language
     {

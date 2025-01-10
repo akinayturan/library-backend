@@ -1,4 +1,3 @@
-
 using EntityFrameworkCore.Projectables;
 using Library.Models;
 using Library.Storage;
@@ -6,7 +5,7 @@ using Library.Storage;
 namespace Library.Query.Projections;
 
 public static class BarcodeExtensions
-{    
+{
     [Projectable]
     public static Barcode ToBarcode(this barcode a) => new Barcode
     {

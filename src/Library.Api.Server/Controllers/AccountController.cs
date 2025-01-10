@@ -1,4 +1,3 @@
-
 using Grosshandel.Services;
 using JustAuthenticator.Token;
 using Library.Models;
@@ -30,7 +29,7 @@ public class AccountController : ControllerBase
         this.passwordProvider = passwordProvider;
         this.mailService = mailService;
     }
-    
+
     [HttpPost("user/me/password")]
     [Authorize]
     public async Task UpdatePassword([FromBody] PasswordUpdateModel request)
@@ -93,12 +92,12 @@ public class AccountController : ControllerBase
 
         var signature = ss.SignRequest("GET,POST", "/reset", new Dictionary<string, string>
         {
-            {"email", body.email}
+            { "email", body.email }
         }, DateTimeOffset.UtcNow.AddHours(1), new Dictionary<string, string>
         {
-            {"code", code.ToString()}
+            { "code", code.ToString() }
         });
-        
+
         await mailService.SendTemplateMail(new VerificationEmail(
             first_name: user.first_name,
             last_name: user.last_name,

@@ -12,7 +12,7 @@ public static class MultiStringExtensions
         en = ms.en,
         tr = ms.tr
     };
-    
+
     public static multi_string ToMultiString(this MultiString ms)
     {
         return new multi_string
@@ -21,7 +21,7 @@ public static class MultiStringExtensions
             tr = ms.tr
         };
     }
-    
+
     public static string GetLanguageString(this multi_string ms, string code)
     {
         return code switch
@@ -31,7 +31,7 @@ public static class MultiStringExtensions
             _ => ms.en
         };
     }
-    
+
     public static string GetLanguageString(this MultiString ms, string code)
     {
         return code switch

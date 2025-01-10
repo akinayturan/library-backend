@@ -1,7 +1,6 @@
-
+using System.Security.Claims;
 using JustAuthenticator;
 using JustAuthenticator.Token;
-using System.Security.Claims;
 using Library.Models;
 using Library.Storage;
 using Microsoft.EntityFrameworkCore;
@@ -68,7 +67,7 @@ public class AuthenticatorService : IAuthenticatorService<Client, user>
 
         claims.AddClaim(new Claim("user_id", user.id.ToString()));
         claims.AddClaim(new Claim("type", ((int)user.type).ToString()));
-        
+
         claims.AddClaim(new Claim(ClaimTypes.Role, user.type switch
         {
             UserType.ADMIN => "Admin",

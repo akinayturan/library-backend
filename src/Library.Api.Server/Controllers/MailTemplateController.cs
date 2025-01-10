@@ -26,7 +26,7 @@ public class MailTemplateController : ControllerBase
         return this.Paginate(
             db.mail_templates
                 .Where(a => query == null || a.subject.Like($"%{query}%"))
-                , a => a.Select(a => a.ToMailTemplate())
+            , a => a.Select(a => a.ToMailTemplate())
         );
     }
 

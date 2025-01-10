@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using EntityFrameworkCore.Projectables;
 using Microsoft.EntityFrameworkCore;
 using NpgsqlTypes;
@@ -11,8 +8,8 @@ public static class MultiStringExtensions
 {
     [Projectable]
     public static bool Like(this multi_string ms, string query) => EF.Functions.ILike(ms.en, query) ||
-               EF.Functions.ILike(ms.tr, query);
-    
+                                                                   EF.Functions.ILike(ms.tr, query);
+
     [Projectable]
     public static NpgsqlTsQuery TsQuery(string config, string query) =>
         EF.Functions.ToTsQuery((string)(object)EF.Functions.WebSearchToTsQuery(config, query) + ":*");
@@ -29,7 +26,7 @@ public static class MultiStringExtensions
             EF.Functions.ToTsVector("english", ms.en).Rank(TsQuery("english", query)),
             EF.Functions.ToTsVector("turkish", ms.tr).Rank(TsQuery("turkish", query))
         );
-    
+
     public static multi_string Join(this IEnumerable<multi_string> ms, string space)
     {
         return new multi_string()
