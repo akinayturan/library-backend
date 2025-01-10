@@ -32,11 +32,11 @@ public record Book
 
     public string? website { get; init; }
 
-    public bool photocopy { get; set; }
+    public bool? photocopy { get; set; }
 
-    public bool loan { get; set; }
+    public bool? loan { get; set; }
 
-    public bool vip { get; set; }
+    public bool? vip { get; set; }
 
     public DateTimeOffset? created_at { get; init; }
 

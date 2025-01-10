@@ -17,6 +17,14 @@ public static class BookExtensions
         ean = a.ean,
         author = a.author,
         website = a.website,
+        
+        location = a.location,
+        fixture = a.fixture,
+        page_count = a.page_count,
+        
+        photocopy = a.photocopy,
+        loan = a.loan,
+        vip = a.vip,
 
         barcode = a.barcode.ToBarcode(),
         category = a.category.ToCategory(),
