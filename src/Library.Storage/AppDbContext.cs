@@ -210,6 +210,8 @@ public class book
     public int id { get; set; }
 
     public string name { get; set; }
+    
+    public int qty { get; set; }
 
     public string? author { get; set; }
     

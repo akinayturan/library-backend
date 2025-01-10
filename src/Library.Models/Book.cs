@@ -3,6 +3,8 @@ namespace Library.Models;
 public record Book
 {
     public int? id { get; init; }
+    
+    public int? qty { get; init; }
 
     public string name { get; init; }
 

@@ -76,6 +76,7 @@ public class BookController : ControllerBase
         }
 
         book.name = Book.name;
+        book.qty = Book.qty ?? 0;
 
         book.author = Book.author;
         book.location = Book.location; //Bulunduğu Dolap

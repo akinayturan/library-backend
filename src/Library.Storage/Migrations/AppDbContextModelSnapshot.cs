@@ -106,6 +106,9 @@ namespace Library.Storage.Migrations
                     b.Property<int?>("publisher_id")
                         .HasColumnType("integer");
 
+                    b.Property<int>("qty")
+                        .HasColumnType("integer");
+
                     b.Property<DateTimeOffset?>("updated_at")
                         .HasColumnType("timestamp with time zone");
 

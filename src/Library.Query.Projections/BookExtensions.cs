@@ -10,6 +10,7 @@ public static class BookExtensions
     public static Book ToBook(this book a) => new Book
     {
         id = a.id,
+        qty = a.qty,
         name = a.name,
         year = a.year,
         isbn = a.isbn,
