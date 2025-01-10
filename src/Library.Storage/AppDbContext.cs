@@ -235,22 +235,21 @@ public class book
     
     public bool? vip { get; set; }
     
-    public int barcode_id { get; set; }
+    public int? barcode_id { get; set; }
     
-    public virtual barcode barcode { get; set; }
+    public virtual barcode? barcode { get; set; }
     
-    public int category_id { get; set; }
+    public int? category_id { get; set; }
     
-    public virtual category category { get; set; }
+    public virtual category? category { get; set; }
     
-    public int publisher_id { get; set; }
+    public int? publisher_id { get; set; }
     
-    public virtual publisher publisher { get; set; }
+    public virtual publisher? publisher { get; set; }
     
     public int book_language_id { get; set; }
     
     public virtual book_language book_language { get; set; }
-    
 
     public DateTimeOffset created_at { get; set; }
 
@@ -316,7 +315,6 @@ public class barcode
     public int priority { get; set; }
     
     public multi_string name { get; set; }
-    
     
     public DateTimeOffset created_at { get; set; }
     

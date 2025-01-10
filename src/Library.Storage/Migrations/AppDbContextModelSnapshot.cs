@@ -56,13 +56,13 @@ namespace Library.Storage.Migrations
                         .HasMaxLength(256)
                         .HasColumnType("character varying(256)");
 
-                    b.Property<int>("barcode_id")
+                    b.Property<int?>("barcode_id")
                         .HasColumnType("integer");
 
                     b.Property<int>("book_language_id")
                         .HasColumnType("integer");
 
-                    b.Property<int>("category_id")
+                    b.Property<int?>("category_id")
                         .HasColumnType("integer");
 
                     b.Property<DateTimeOffset>("created_at")
@@ -103,7 +103,7 @@ namespace Library.Storage.Migrations
                     b.Property<bool?>("photocopy")
                         .HasColumnType("boolean");
 
-                    b.Property<int>("publisher_id")
+                    b.Property<int?>("publisher_id")
                         .HasColumnType("integer");
 
                     b.Property<DateTimeOffset?>("updated_at")
@@ -581,9 +581,7 @@ namespace Library.Storage.Migrations
                 {
                     b.HasOne("Library.Storage.barcode", "barcode")
                         .WithMany()
-                        .HasForeignKey("barcode_id")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("barcode_id");
 
                     b.HasOne("Library.Storage.book_language", "book_language")
                         .WithMany()
@@ -593,15 +591,11 @@ namespace Library.Storage.Migrations
 
                     b.HasOne("Library.Storage.category", "category")
                         .WithMany()
-                        .HasForeignKey("category_id")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("category_id");
 
                     b.HasOne("Library.Storage.publisher", "publisher")
                         .WithMany()
-                        .HasForeignKey("publisher_id")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("publisher_id");
 
                     b.Navigation("barcode");
 

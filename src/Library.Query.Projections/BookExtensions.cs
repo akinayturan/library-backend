@@ -6,7 +6,7 @@ namespace Library.Query.Projections;
 
 public static class BookExtensions
 {
-    [Projectable]
+    [Projectable(NullConditionalRewriteSupport = NullConditionalRewriteSupport.Rewrite)]
     public static Book ToBook(this book a) => new Book
     {
         id = a.id,
@@ -26,9 +26,9 @@ public static class BookExtensions
         loan = a.loan,
         vip = a.vip,
 
-        barcode = a.barcode.ToBarcode(),
-        category = a.category.ToCategory(),
-        publisher = a.publisher.ToPublisher(),
+        barcode = a.barcode?.ToBarcode(),
+        category = a.category?.ToCategory(),
+        publisher = a.publisher?.ToPublisher(),
         book_language = a.book_language.ToBookLanguage(),
 
         active_borrow_count = a.borrows.Count(b => b.end == null)

@@ -87,10 +87,11 @@ public class BookController : ControllerBase
         book.issn = Book.issn;
         book.website = Book.website;
 
-        book.barcode_id = Book.barcode.id.Value; // Barkod seçmeli
-        book.category_id = Book.category.id.Value; //Türü
-        book.publisher_id = Book.publisher.id.Value; //Yayın Evi
-        book.book_language_id = Book.book_language.id.Value; //Dil
+        book.barcode_id = Book.barcode?.id; // Barkod seçmeli
+        book.category_id = Book.category?.id; //Türü
+        book.publisher_id = Book.publisher?.id; //Yayın Evi
+        book.book_language_id = Book.book_language?.id
+            ?? throw new InvalidOperationException("Book Language is required!"); //Dil
 
         book.photocopy = Book.photocopy; //Fotokopiye Verilemez
         book.loan = Book.loan; //Ödünç Verilemez
