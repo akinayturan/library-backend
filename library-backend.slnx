@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/items/">
+    <File Path=".gitea\workflows\deploy.yml" />
+  </Folder>
   <Folder Name="/src/">
     <Project Path="src/Library.Api.Server/Library.Api.Server.csproj" />
     <Project Path="src/Library.Models/Library.Models.csproj" />

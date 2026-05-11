@@ -17,6 +17,8 @@ using Microsoft.OpenApi;
 using Tamturk.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Host.UseSystemd();
+builder.WebHost.ConfigureKestrel(o => o.UseSystemd());
 
 builder.Services
     .AddAuthorization()
