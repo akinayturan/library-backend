@@ -1,6 +1,5 @@
 using System.Security.Claims;
-using JustAuthenticator;
-using JustAuthenticator.Token;
+using JustAuthenticator.Abstractions;
 using Library.Models;
 using Library.Storage;
 using Microsoft.EntityFrameworkCore;

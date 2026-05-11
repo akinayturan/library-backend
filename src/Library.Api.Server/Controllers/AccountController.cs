@@ -1,5 +1,5 @@
 using Grosshandel.Services;
-using JustAuthenticator.Token;
+using JustAuthenticator.Abstractions;
 using Library.Models;
 using Library.Storage;
 using Microsoft.AspNetCore.Authorization;

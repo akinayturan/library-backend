@@ -2,7 +2,7 @@ using System.Net;
 using System.Net.Mail;
 using System.Text.Json.Serialization;
 using Grosshandel.Services;
-using JustAuthenticator;
+using JustAuthenticator.Extensions;
 using JustScheduler;
 using Library.Api.Server.Services;
 using Library.Services.Extensions;
@@ -13,7 +13,7 @@ using Microsoft.AspNetCore.StaticFiles;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.IdentityModel.Tokens;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 using Tamturk.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -38,22 +38,9 @@ builder.Services.AddSwaggerGen(c =>
         Type = SecuritySchemeType.ApiKey,
         Scheme = "Bearer"
     });
-    c.AddSecurityRequirement(new OpenApiSecurityRequirement()
+    c.AddSecurityRequirement((document) => new OpenApiSecurityRequirement()
     {
-        {
-            new OpenApiSecurityScheme
-            {
-                Reference = new OpenApiReference
-                {
-                    Type = ReferenceType.SecurityScheme,
-                    Id = "Bearer"
-                },
-                Scheme = "oauth2",
-                Name = "Bearer",
-                In = ParameterLocation.Header,
-            },
-            new List<string>()
-        }
+        [new OpenApiSecuritySchemeReference("oauth2", document)] = []
     });
 });
 

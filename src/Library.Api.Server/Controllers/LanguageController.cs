@@ -95,7 +95,7 @@ public class LanguageController : ControllerBase
         var values = await db.language_values
             .Where(a => a.language_id == lang.id)
             .Select(a => new { a.language_key.key, a.value })
-            .ToAsyncEnumerable()
+            .AsAsyncEnumerable()
             .ToDictionaryAsync(a => a.key, a => a.value);
 
         return lang with

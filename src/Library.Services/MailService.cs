@@ -3,6 +3,7 @@ using System.Linq.Expressions;
 using System.Net.Mail;
 using System.Text;
 using Laraue.EfCoreTriggers.Common.Extensions;
+using Laraue.Linq2Triggers.Core.Extensions;
 using Library.Models;
 using Library.Storage;
 using Library.Storage.Services;

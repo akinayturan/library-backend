@@ -1,4 +1,4 @@
-using JustAuthenticator.Token;
+using JustAuthenticator.Abstractions;
 using Library.Api.Server.Utils;
 using Library.Models;
 using Library.Query.Projections;
