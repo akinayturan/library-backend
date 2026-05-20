@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore;
 using Scriban;
 using Scriban.Runtime;
 
-namespace Grosshandel.Services;
+namespace Library.Services;
 
 public record EmailModel(
     User? user = null,
@@ -352,7 +352,7 @@ public class MailService
                                                                  <td class="pad">
                                                                      <div align="center" class="alignment" style="line-height:10px">
                                                                          <a
-                                                                             href="https://grosshandel.goran-tee.de/" style="outline:none"
+                                                                             href="https://library.sub.fyi/" style="outline:none"
                                                                              tabindex="-1" target="_blank">
                                                                              <img alt="Goran-Tee Großhandel GmbH & Co. KG."
                                                                                   src="cid:logo"
