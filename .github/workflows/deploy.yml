@@ -5,12 +5,19 @@ on:
     tags:
       - 'v*'
 
+permissions:
+  contents: write
+
 jobs:
   release:
-    runs-on: robinsoft
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout the project
-        uses: https://gitea.com/actions/checkout@v6
+        uses: actions/checkout@v6
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
       - name: Extract Version from Tag
         run: |
           REF="${{ github.ref }}"
@@ -27,7 +34,15 @@ jobs:
             -o ./build \
             -p:Version=${{ env.VERSION }} \
             -p:PackageVersion=${{ env.VERSION }}
+      - name: Configure SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          echo "${{ secrets.DEPLOY_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
       - name: Deploy project
         run: tar -cf - -C ./build . | ssh library@y.robinsoft.org 'deploy-app app ${{ env.VERSION }} backend appsettings.json'
       - name: Create release
-        uses: https://gitea.com/actions/gitea-release-action@v1
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
