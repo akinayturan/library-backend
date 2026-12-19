@@ -12,7 +12,6 @@ REST API and administration backend for the Library application, built with ASP.
 - **Swashbuckle / OpenAPI** for API documentation
 - **Scriban** for mail templates
 - **Laraue.EfCoreTriggers** + **EntityFrameworkCore.Projectables** for database triggers and projected queries
-- **SixLabors.ImageSharp** for image processing
 
 ## Solution Structure
 
@@ -126,7 +125,14 @@ dotnet publish src/Library.Api.Server/Library.Api.Server.csproj -c Release
 
 ## Deployment
 
-Pushing a tag matching `v*` triggers the deployment workflow (see `.github/workflows/deploy.yml` on GitHub or `.gitea/workflows/deploy.yml` on the Gitea remote). The workflow publishes a self-contained `linux-x64` build and deploys it together with `appsettings.json`.
+Pushing a tag matching `v*` triggers the deployment workflow (`.github/workflows/deploy.yml`). The workflow publishes a self-contained `linux-x64` build and deploys it together with `appsettings.json`.
+
+Required repository secrets (Settings → Secrets and variables → Actions):
+
+| Secret | Description |
+| --- | --- |
+| `DEPLOY_SSH_KEY` | Private SSH key authorized to run `deploy-app` on `y.robinsoft.org` |
+| `DEPLOY_KNOWN_HOSTS` | `known_hosts` entries for `y.robinsoft.org` |
 
 ## Related Projects
 
