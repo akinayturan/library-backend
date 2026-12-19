@@ -1,4 +1,4 @@
-using Grosshandel.Services;
+
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Library.Services.Extensions;

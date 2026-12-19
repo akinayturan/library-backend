@@ -1,14 +1,14 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFramework>net10.0</TargetFramework>
+        <TargetFramework>net11.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="JustScheduler" Version="0.6.0" />
-        <PackageReference Include="Scriban" Version="7.1.0" />
+        <PackageReference Include="JustScheduler" Version="0.8.0" />
+        <PackageReference Include="Scriban" Version="7.6.1" />
     </ItemGroup>
 
     <ItemGroup>
