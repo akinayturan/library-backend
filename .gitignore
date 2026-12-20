@@ -366,3 +366,4 @@ uploads/
 .idea
 .local-chromium
 quickbooks_token.txt
+.DS_Store
