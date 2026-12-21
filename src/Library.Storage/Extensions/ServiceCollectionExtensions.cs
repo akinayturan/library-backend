@@ -17,6 +17,7 @@ public static class ServiceCollectionExtensions
             .Build();
 
         return that
+            .AddSingleton(psql)
             .AddScoped<FileService>()
             .AddScoped<LanguageService>()
             .AddDbContext<AppDbContext>(

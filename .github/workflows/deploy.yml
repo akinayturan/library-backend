@@ -1,6 +1,7 @@
 name: 'Deploy'
 
 on:
+  workflow_dispatch:
   push:
     tags:
       - 'v*'
@@ -11,37 +12,53 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    concurrency:
+      group: library-backend-production
+    if: github.ref_type == 'tag'
     steps:
       - name: Checkout the project
         uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '11.0.x'
       - name: Extract Version from Tag
         run: |
-          REF="${{ github.ref }}"
-          VERSION="${REF#refs/tags/v}"
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          VERSION="${GITHUB_REF_NAME#v}"
           echo "VERSION=$VERSION"
           echo "VERSION=$VERSION" >> $GITHUB_ENV
       - name: Build project
-        run: >
+        run: |
           dotnet publish src/Library.Api.Server/Library.Api.Server.csproj \
             /p:UseSharedCompilation=false \
             -c Release \
             --self-contained \
             -r linux-x64 \
             -o ./build \
-            -p:Version=${{ env.VERSION }} \
-            -p:PackageVersion=${{ env.VERSION }}
-      - name: Configure SSH
+            -p:Version="$VERSION" \
+            -p:PackageVersion="$VERSION"
+          test -x build/Library.Api.Server
+      - name: Package release
         run: |
-          mkdir -p ~/.ssh
-          echo "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/id_ed25519
-          chmod 600 ~/.ssh/id_ed25519
-          echo "${{ secrets.DEPLOY_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
-      - name: Deploy project
-        run: tar -cf - -C ./build . | ssh library@y.robinsoft.org 'deploy-app app ${{ env.VERSION }} backend appsettings.json'
+          tar -cf release.tar -C build .
+      - name: Deploy project over SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          : "${DEPLOY_SSH_KEY:?Configure DEPLOY_SSH_KEY}"
+          : "${DEPLOY_KNOWN_HOSTS:?Configure DEPLOY_KNOWN_HOSTS}"
+          ssh_dir="$(mktemp -d)"
+          trap 'rm -rf -- "$ssh_dir"' EXIT
+          umask 077
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$ssh_dir/key"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          ssh -i "$ssh_dir/key" -o IdentitiesOnly=yes -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$ssh_dir/known_hosts" \
+            library@y.robinsoft.org "deploy-app app $VERSION" < release.tar
       - name: Create release
         uses: softprops/action-gh-release@v2
         with:
